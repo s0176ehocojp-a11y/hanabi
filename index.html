@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OHMOGroup | マイクラ花火大会</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: #333;
+            background-color: #f4fafd;
+            overflow-x: hidden;
+        }
+
+        /* ① ヘッダー */
+        header {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00a0e9;
+        }
+        nav a {
+            text-decoration: none;
+            color: #00a0e9;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #007bc3;
+        }
+
+        /* ② メインビジュアル（夜空風グラデーション） */
+        .hero {
+            background: linear-gradient(135deg, #0b1b3d 0%, #007bc3 100%);
+            padding: 120px 5% 160px 5%;
+            text-align: center;
+            color: white;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero-badge {
+            display: inline-block;
+            background-color: #ff3b30;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 6px 15px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+        .hero h1 {
+            font-size: 48px;
+            color: #ffffff;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.4);
+        }
+        .hero p {
+            font-size: 18px;
+            color: #e1f3fd;
+            margin-bottom: 0;
+            line-height: 1.8;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* アニメーション用仕込み */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ③ 開催概要エリア */
+        .event-info-section {
+            background-color: #ffffff;
+            padding: 50px 5%;
+            max-width: 1000px;
+            margin: -80px auto 60px auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+        .section-title {
+            font-size: 24px;
+            color: #007bc3;
+            border-left: 5px solid #00a0e9;
+            padding-left: 15px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        
+        .event-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        .event-table th, .event-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eef7fc;
+        }
+        .event-table th {
+            width: 25%;
+            color: #007bc3;
+            font-weight: bold;
+            background-color: #f7fcff;
+        }
+        .event-table td {
+            color: #333;
+            line-height: 1.6;
+        }
+        .highlight-date {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff9500;
+        }
+
+        /* ④ NEWSセクション */
+        .news-section {
+            background-color: #ffffff;
+            padding: 50px 5%;
+            max-width: 1000px;
+            margin: 0 auto 60px auto;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+        }
+        .news-item {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eef7fc;
+            padding: 20px 0;
+        }
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        .news-badge {
+            background-color: #ff9500;
+            color: white;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 20px;
+            white-space: nowrap;
+        }
+        .news-badge.info {
+            background-color: #00a0e9;
+        }
+        .news-text {
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* ⑤ タイル状コンテンツ（サービス紹介） */
+        .grid-container {
+            max-width: 1100px;
+            margin: 0 auto 100px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 5%;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border: 1px solid #e2f2fc;
+            box-sizing: border-box;
+            padding-bottom: 25px;
+        }
+        .card-img-dummy {
+            height: 160px;
+            background-color: #e1f3fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00a0e9;
+            font-weight: bold;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+        .card-content {
+            padding: 25px 25px 10px 25px;
+        }
+        .card h3 {
+            margin: 0 0 15px 0;
+            color: #007bc3;
+            font-size: 18px;
+        }
+        .card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ⑥ フッター */
+        footer {
+            background-color: #007bc3;
+            color: white;
+            text-align: center;
+            padding: 50px 5%;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .footer-notice {
+            font-size: 13px;
+            color: #e1f3fd;
+            margin-bottom: 20px;
+        }
+        .footer-btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #007bc3;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .footer-btn:hover {
+            background-color: #e1f3fd;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ① ヘッダー（💡「公式」を削除し、マイルドなテキストにしました） -->
+    <header>
+        <div class="logo">OHMOGroup</div>
+        <nav>
+            <a href="https://discord.com/channels/896668963709255680/1524045767881261118" target="_blank">Discordで確認する</a>
+        </nav>
+    </header>
+
+    <!-- ② メインビジュアル -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">OHMO presents</div>
+            <h1>マイクラ花火大会 開催決定！</h1>
+            <p>OHMOGroupの始動を記念して、大迫力の「マイクラ花火大会」を開催いたします！<br>
+            夜空を彩る特別な一夜を、みんなで一緒に楽しみましょう。</p>
+        </div>
+    </div>
+
+    <!-- ③ 開催概要（💡案内用メッセージを微調整） -->
+    <div class="event-info-section fade-in-section">
+        <div class="section-title">開催概要</div>
+        <table class="event-table">
+            <tr>
+                <th>開催日時</th>
+                <td class="highlight-date">7月17日（金）</td>
+            </tr>
+            <tr>
+                <th>開催場所</th>
+                <td>
+                    <strong>NekozounekoServer</strong><br>
+                    超鯖の野外ステージ資源初期前
+                </td>
+            </tr>
+            <tr>
+                <th>見どころ</th>
+                <td>OHMOがプロデュースする、マイクラの限界に挑む大迫力の仕掛け花火。みんなで集まって夏の思い出を作りましょう！</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ④ NEWSセクション -->
+    <div class="news-section fade-in-section">
+        <div class="section-title">NEWS & TOPICS</div>
+        <div class="news-item">
+            <div class="news-badge">EVENT</div>
+            <div class="news-text">【大注目】OHMOプレゼンツ「マイクラ花火大会」の開催場所と日時が決定しました！</div>
+        </div>
+        <div class="news-item">
+            <div class="news-badge info">重要</div>
+            <div class="news-text">新グループ『OHMOGroup』への移行に伴い、各種サポートサービスが始動します。</div>
+        </div>
+    </div>
+
+    <!-- ⑤ タイル状コンテンツ -->
+    <div class="grid-container fade-in-section">
+        <div class="card">
+            <div class="card-img-dummy">PROMOTION SERVICE</div>
+            <div class="card-content">
+                <h3>お店の宣伝代行（継続・強化）</h3>
+                <p>これまでの「お店の宣伝代行」をさらに強化。より多くの人に届くプロモーションで、皆様の活動を強力にバックアップします。</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-dummy">WEB CREATION</div>
+            <div class="card-content">
+                <h3>専用WEBページ作成</h3>
+                <p>お店専用の紹介サイトや告知ページを作成する新サービス。魅力を最大限に伝える質の高いサポートをお届けします。</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-dummy">MINECRAFT ALL SERVERS</div>
+            <div class="card-content">
+                <h3>安心の全マイクラサーバー対応</h3>
+                <p>OHMOGroupは全サーバー対応！宣伝内容が「NekozounekoServer」に抵触していなければ、どのようなマインクラフトサーバーの宣伝でも大歓迎です。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ⑥ フッター（💡「公式」を削除し、「案内チャンネルを開く」に変更） -->
+    <footer>
+        <div class="footer-notice">※タイムラインや本チャンネル内での直接のお問い合わせ・返信は対応しておりません。</div>
+        <p>花火大会へのご質問やグループへのお問い合わせは、該当のDiscordチャンネルまでお越しください。</p>
+        <a href="https://discord.com/channels/896668963709255680/1524045767881261118" target="_blank" class="footer-btn">Discordチャンネルを開く</a>
+        <p style="margin-top: 35px; opacity: 0.6; font-size: 12px;">&copy; 2026 OHMOGroup. All Rights Reserved.</p>
+    </footer>
+
+    <!-- スクロール監視スクリプト -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
+</body>
+</html>
